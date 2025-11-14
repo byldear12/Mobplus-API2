@@ -1,0 +1,33 @@
+# Cloudflare Worker Configuration
+
+name = "pin-api-backend"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# Worker settings
+workers_dev = true
+
+# Environment variables (set these in Cloudflare Dashboard or use wrangler secret)
+# Required variables:
+# - API_TOKEN: Third-party API authentication token
+# - AFF_ID: Affiliate ID for the SMS service
+# - ALLOWED_ORIGINS: Comma-separated list of allowed origins (or "*" for all)
+
+# Example: Set secrets via CLI
+# wrangler secret put API_TOKEN
+# wrangler secret put AFF_ID
+# wrangler secret put ALLOWED_ORIGINS
+
+# For local development, create a .dev.vars file:
+# API_TOKEN=your_token_here
+# AFF_ID=your_aff_id_here
+# ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+
+# Production deployment
+[env.production]
+name = "pin-api-backend-prod"
+workers_dev = false
+
+# Staging deployment
+[env.staging]
+name = "pin-api-backend-staging"
